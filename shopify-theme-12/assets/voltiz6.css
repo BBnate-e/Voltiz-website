@@ -386,3 +386,10 @@
 .v6 .hero6 .badge5__dot { background: var(--navy, #0F2643); }
 .v6 .hero6 .badge5__dot::after { border-color: var(--navy, #0F2643); }
 @media (min-width: 750px) { .v6 .hero6__new { padding: 10px 18px 10px 14px; font-size: .75rem; } .v6 .hero6 .badge5 { padding: 10px 18px 10px 14px; font-size: .8125rem; } }
+/* Drapeau suisse en haut à gauche du héros (01.12) */
+.v6 .hero6__topbar { position: absolute; z-index: 5; left: 0; right: 0; top: clamp(22px, 3.2vw, 40px); pointer-events: none; }
+.v6 .hero6__swiss { display: inline-flex; align-items: center; gap: 10px; margin: 0;
+  color: #FFFFFF; font: 700 .75rem/1 var(--f); letter-spacing: .16em; text-transform: uppercase; text-shadow: 0 1px 10px rgba(0,0,0,.45); }
+.v6 .hero6__swiss-flag { width: 22px; height: 22px; flex: none; filter: drop-shadow(0 4px 10px rgba(0,0,0,.35)); }
+.js .v6 .hero6__swiss { animation: v6-fade .9s var(--ease) .3s both; }
+@media (max-width: 749px) { .v6 .hero6__topbar { top: 18px; } .v6 .hero6__swiss span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .v6 .hero6__swiss-flag { width: 24px; height: 24px; } }

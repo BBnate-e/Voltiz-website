@@ -60,6 +60,7 @@
 
     {%- assign two = false -%}
     {%- if section.settings.front_2 != blank -%}{%- assign two = true -%}{%- endif -%}
+    {%- if section.settings.swiss_label != blank -%}<div class="wrap hero6__topbar"><p class="hero6__swiss"><svg class="hero6__swiss-flag" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="3" fill="#DA291C"/><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#FFFFFF"/></svg><span>{{ section.settings.swiss_label }}</span></p></div>{%- endif -%}
     {%- if two and section.settings.new_badge != blank -%}<p class="hero6__new"><span class="hero6__new-dot" aria-hidden="true"></span>{{ section.settings.new_badge }}</p>{%- endif -%}
 
     {%- if section.settings.title_big != blank -%}
@@ -133,6 +134,7 @@
     { "type": "text", "id": "slogan", "label": "Slogan", "default": "Partout, à tout moment." },
     { "type": "textarea", "id": "lead", "label": "Phrase", "default": "Le complément alimentaire à mâcher, au maté. 50 mg de caféine par pièce, sans sucre, fabriqué en Suisse." },
     { "type": "text", "id": "badge", "label": "Badge", "default": "Précommandes ouvertes" },
+    { "type": "text", "id": "swiss_label", "label": "Mention suisse (en haut à gauche)", "default": "Swiss made" },
     { "type": "product", "id": "product", "label": "Produit (pour le prix)" },
     { "type": "checkbox", "id": "show_price", "label": "Afficher le prix dans le bouton", "default": true },
     { "type": "text", "id": "button_label", "label": "Bouton", "default": "Précommander" },
