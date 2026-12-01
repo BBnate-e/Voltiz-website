@@ -377,3 +377,4 @@
   .v6 .hero6__bg::before { background:
       linear-gradient(180deg, rgba(10,26,46,.40) 0%, rgba(10,26,46,.08) 24%, rgba(10,26,46,.20) 46%, rgba(10,26,46,.92) 66%); }
 }
+@media (min-width: 990px) { .v6 .hero6__intro { max-width: none; } .v6 .hero6__slogan { white-space: nowrap; } }
