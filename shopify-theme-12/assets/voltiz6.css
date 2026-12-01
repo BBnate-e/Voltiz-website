@@ -358,3 +358,22 @@
 .v3 .pouch[data-vz-pouch="drag"] .pouch__card { transition: transform .8s cubic-bezier(.22,.8,.24,1); }
 .v3 .pouch[data-vz-pouch="drag"].is-live .pouch__card { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
 @media (prefers-reduced-motion: reduce) { .v3 .pouch[data-vz-pouch="drag"] .pouch__card { transition: none; } }
+
+/* =====================================================================
+   Accueil épuré (01.12) : photos en couleur bien visibles, sans grand mot,
+   sans faisceau ni ligne jaune ; voile marine plus léger.
+   ===================================================================== */
+.v6 .hero6__photo { opacity: 1; filter: saturate(.9) contrast(1.04); mix-blend-mode: normal; transform: none; transition: none; }
+.v6 .hero6__bg::before { background:
+    linear-gradient(180deg, rgba(10,26,46,.42) 0%, rgba(10,26,46,.10) 26%, rgba(10,26,46,.08) 58%, rgba(10,26,46,.78) 100%),
+    radial-gradient(ellipse 120% 90% at 50% 45%, rgba(10,26,46,0) 50%, rgba(10,26,46,.45) 100%); }
+.v6 .hero6__halo { opacity: .45; }
+.v6 .hero6__grain { opacity: .04; }
+.v6 .hero6__floor { display: none; }
+.v6 .hero6__product { filter: drop-shadow(0 40px 40px rgba(3,12,26,.5)); }
+.v6 .hero6__slogan { text-shadow: 0 1px 18px rgba(5,16,30,.45); }
+.v6 .hero6__note { color: rgba(255,255,255,.82); }
+@media (max-width: 989px) {
+  .v6 .hero6__bg::before { background:
+      linear-gradient(180deg, rgba(10,26,46,.40) 0%, rgba(10,26,46,.08) 24%, rgba(10,26,46,.20) 46%, rgba(10,26,46,.92) 66%); }
+}

@@ -18,11 +18,42 @@
 <div class="v3 v5 v6">
   <section class="hero6{% if section.settings.front_2 != blank %} hero6--duo{% endif %}" aria-labelledby="hero-titre-{{ section.id }}" data-vz-hero data-vz6-hero{% if section.settings.energy_line %} data-vz6-line-start{% endif %}>
     <div class="hero6__bg" aria-hidden="true">
-      {%- if section.settings.background != blank -%}
-        {{ section.settings.background | image_url: width: 2400 | image_tag: widths: '900, 1400, 1900, 2400', sizes: '100vw', class: 'hero6__photo', alt: '', loading: 'eager', fetchpriority: 'low', style: section.settings.background_position }}
+      {%- comment -%} Photos de fond : jusqu'à 5, elles se relaient en fondu (une seule si les autres sont vides). {%- endcomment -%}
+      {%- capture bkeys -%}
+        {%- for k in (1..5) -%}
+          {%- if k == 1 -%}{%- assign bkey = 'background' -%}{%- else -%}{%- assign bkey = 'background_' | append: k -%}{%- endif -%}
+          {%- if section.settings[bkey] != blank -%}{{ bkey }},{%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- assign bgs = bkeys | split: ',' -%}
+      {%- assign nb = bgs.size -%}
+      {%- for bkey in bgs -%}
+        {%- assign bimg = section.settings[bkey] -%}
+        {%- capture bstyle -%}{{ section.settings.background_position }}; --i: {{ forloop.index0 }}{%- endcapture -%}
+        {%- if forloop.first -%}{%- assign bload = 'eager' -%}{%- else -%}{%- assign bload = 'lazy' -%}{%- endif -%}
+        {{ bimg | image_url: width: 2400 | image_tag: widths: '900, 1400, 1900, 2400', sizes: '100vw', class: 'hero6__photo', alt: '', loading: bload, style: bstyle }}
+      {%- endfor -%}
+      {%- if nb > 1 -%}
+        {%- assign step = 6 -%}{%- assign dur = nb | times: step -%}
+        {%- assign f_in = 1.4 | times: 100 | divided_by: dur -%}
+        {%- assign f_hold = step | times: 100.0 | divided_by: dur -%}
+        {%- assign f_out = step | plus: 1.4 | times: 100 | divided_by: dur -%}
+        <style>
+          #shopify-section-{{ section.id }} .hero6__photo { opacity: 0; animation: v6-slide-{{ section.id }} {{ dur }}s linear infinite; animation-delay: calc(var(--i) * {{ step }}s - 1.4s); }
+          @keyframes v6-slide-{{ section.id }} {
+            0% { opacity: 0; transform: scale(1.07); }
+            {{ f_in }}% { opacity: 1; }
+            {{ f_hold }}% { opacity: 1; }
+            {{ f_out }}% { opacity: 0; transform: scale(1); }
+            100% { opacity: 0; transform: scale(1); }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            #shopify-section-{{ section.id }} .hero6__photo { animation: none; opacity: 0; }
+            #shopify-section-{{ section.id }} .hero6__photo:first-of-type { opacity: 1; }
+          }
+        </style>
       {%- endif -%}
       <span class="hero6__halo"></span>
-      <span class="hero6__beam"></span>
       {%- if section.settings.front_2 != blank -%}<span class="hero6__halo2"></span>{%- endif -%}
       <span class="hero6__grain"></span>
     </div>
@@ -31,10 +62,14 @@
     {%- if section.settings.front_2 != blank -%}{%- assign two = true -%}{%- endif -%}
     {%- if two and section.settings.new_badge != blank -%}<p class="hero6__new"><span class="hero6__new-dot" aria-hidden="true"></span>{{ section.settings.new_badge }}</p>{%- endif -%}
 
-    <h1 id="hero-titre-{{ section.id }}" class="hero6__title">
-      <span class="hero6__pre">{{ section.settings.title_small }}</span>
-      <span class="hero6__word" data-text="{{ section.settings.title_big | escape }}">{{ section.settings.title_big }}</span>
-    </h1>
+    {%- if section.settings.title_big != blank -%}
+      <h1 id="hero-titre-{{ section.id }}" class="hero6__title">
+        <span class="hero6__pre">{{ section.settings.title_small }}</span>
+        <span class="hero6__word" data-text="{{ section.settings.title_big | escape }}">{{ section.settings.title_big }}</span>
+      </h1>
+    {%- else -%}
+      <h1 id="hero-titre-{{ section.id }}" class="sr-only">Voltiz Energy Gum. {{ section.settings.slogan }}</h1>
+    {%- endif -%}
 
     <div class="hero6__floor" aria-hidden="true"></div>
 
@@ -117,7 +152,11 @@
     { "type": "text", "id": "button_2_label", "label": "Bouton du 2e goût" },
     { "type": "text", "id": "button_2_link", "label": "Lien du bouton du 2e goût" },
     { "type": "header", "content": "Arrière-plan" },
-    { "type": "image_picker", "id": "background", "label": "Photo d’ambiance", "info": "Facultative. Elle est passée en bichromie marine pour laisser le sachet au premier plan." },
+    { "type": "image_picker", "id": "background", "label": "Photo de fond 1", "info": "Avec plusieurs photos, elles se relaient en fondu toutes les 6 secondes." },
+    { "type": "image_picker", "id": "background_2", "label": "Photo de fond 2" },
+    { "type": "image_picker", "id": "background_3", "label": "Photo de fond 3" },
+    { "type": "image_picker", "id": "background_4", "label": "Photo de fond 4" },
+    { "type": "image_picker", "id": "background_5", "label": "Photo de fond 5" },
     { "type": "select", "id": "background_position", "label": "Cadrage de la photo", "default": "object-position: 50% 50%", "options": [
       { "value": "object-position: 50% 50%", "label": "Centre" },
       { "value": "object-position: 50% 25%", "label": "Haut" },
